@@ -1,11 +1,15 @@
 package com.forgelinelabs.audioforge
 
+import android.content.ContentValues
+import android.content.Context
 import android.media.MediaCodec
 import android.media.MediaCodecInfo
 import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.media.MediaMetadataRetriever
 import android.media.MediaMuxer
+import android.os.Build
+import android.provider.MediaStore
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
 import kotlinx.coroutines.CoroutineScope
@@ -16,8 +20,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.FileInputStream
 
-class AudioProcessorChannel {
+class AudioProcessorChannel(private val context: Context) {
 
     companion object {
         const val CHANNEL_NAME = "com.forgelinelabs.audioforge/audio_processor"
@@ -46,6 +51,20 @@ class AudioProcessorChannel {
                         } catch (e: Exception) {
                             withContext(Dispatchers.Main) {
                                 result.error("PROCESS_ERROR", e.message ?: "Unknown error", null)
+                            }
+                        }
+                    }
+                }
+                "saveToMusic" -> {
+                    val path = call.argument<String>("path") ?: ""
+                    val displayName = call.argument<String>("displayName") ?: "audio.m4a"
+                    scope.launch {
+                        try {
+                            val uri = saveToMediaStore(path, displayName)
+                            withContext(Dispatchers.Main) { result.success(uri) }
+                        } catch (e: Exception) {
+                            withContext(Dispatchers.Main) {
+                                result.error("SAVE_ERROR", e.message ?: "Save failed", null)
                             }
                         }
                     }
@@ -176,6 +195,33 @@ class AudioProcessorChannel {
 
         PcmData(pcmOut.toByteArray(), sampleRate, channelCount)
     }
+
+    private suspend fun saveToMediaStore(srcPath: String, displayName: String): String =
+        withContext(Dispatchers.IO) {
+            val resolver = context.contentResolver
+            val values = ContentValues().apply {
+                put(MediaStore.Audio.Media.DISPLAY_NAME, displayName)
+                put(MediaStore.Audio.Media.MIME_TYPE, "audio/mp4")
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    put(MediaStore.Audio.Media.RELATIVE_PATH, "Music/AudioForge")
+                    put(MediaStore.Audio.Media.IS_PENDING, 1)
+                }
+            }
+            val uri = resolver.insert(
+                MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, values
+            ) ?: throw Exception("MediaStore insert failed")
+
+            resolver.openOutputStream(uri)?.use { out ->
+                FileInputStream(srcPath).use { it.copyTo(out) }
+            }
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                values.clear()
+                values.put(MediaStore.Audio.Media.IS_PENDING, 0)
+                resolver.update(uri, values, null, null)
+            }
+            uri.toString()
+        }
 
     // Linear interpolation resampling — changes pitch along with speed
     private fun scalePcmSpeed(pcm: PcmData, speedFactor: Double): PcmData {

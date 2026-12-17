@@ -67,6 +67,15 @@ class AudioProcessor {
         speedFactor: speedFactor,
       );
 
+  static Future<String?> saveToMusic(String path) async {
+    final fileName = path.split('/').last;
+    final uri = await _ch.invokeMethod<String>('saveToMusic', {
+      'path': path,
+      'displayName': fileName,
+    });
+    return uri;
+  }
+
   static Future<ProcessResult> _invoke({
     required String sourcePath,
     required String operation,
