@@ -1,12 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../core/common/app_state.dart';
 import '../data/audio_job.dart';
-import '../screens/onboarding/onboarding_screen.dart';
+import '../screens/editor/editor_screen.dart';
 import '../screens/home/home_screen.dart';
+import '../screens/onboarding/onboarding_screen.dart';
+import '../screens/paywall/paywall_screen.dart';
 import '../screens/result/result_screen.dart';
 import '../screens/settings/settings_screen.dart';
-import '../screens/paywall/paywall_screen.dart';
 import '../shared/main_shell.dart';
 
 class AppRouter {
@@ -34,8 +34,7 @@ class AppRouter {
         ),
         GoRoute(
           path: '/editor',
-          // Phase 3: replace with EditorScreen(sourcePath)
-          builder: (_, s) => _EditorPlaceholder(sourcePath: s.extra as String),
+          builder: (_, s) => EditorScreen(sourcePath: s.extra as String),
         ),
         GoRoute(
           path: '/result',
@@ -50,20 +49,3 @@ class AppRouter {
   }
 }
 
-class _EditorPlaceholder extends StatelessWidget {
-  final String sourcePath;
-  const _EditorPlaceholder({required this.sourcePath});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Editor — Coming in Phase 3')),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Text(sourcePath, textAlign: TextAlign.center),
-        ),
-      ),
-    );
-  }
-}

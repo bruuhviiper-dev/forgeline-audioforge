@@ -33,6 +33,7 @@ class AudioJob {
     String? status,
     String? outputPath,
     int? outputSizeBytes,
+    int? sourceSizeBytes,
   }) {
     return AudioJob(
       id: id,
@@ -47,7 +48,7 @@ class AudioJob {
       createdAt: createdAt,
       status: status ?? this.status,
       outputSizeBytes: outputSizeBytes ?? this.outputSizeBytes,
-      sourceSizeBytes: sourceSizeBytes,
+      sourceSizeBytes: sourceSizeBytes ?? this.sourceSizeBytes,
     );
   }
 
