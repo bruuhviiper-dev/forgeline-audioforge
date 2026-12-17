@@ -5,11 +5,13 @@ import 'core/common/app_state.dart';
 import 'core/billing/purchase_service.dart';
 import 'core/theme/app_theme.dart';
 import 'navigation/app_router.dart';
+import 'services/notification_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final appState = AppState();
   await appState.init();
+  await NotificationService.init();
   runApp(AudioForgeApp(appState: appState));
 }
 

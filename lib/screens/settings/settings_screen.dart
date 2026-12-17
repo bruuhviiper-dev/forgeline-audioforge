@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/common/app_state.dart';
 import '../../core/billing/purchase_service.dart';
 import '../../core/theme/app_colors.dart';
+import '../../services/notification_service.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -70,6 +71,29 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ),
             ]),
+
+          _SectionHeader(title: 'Notifications'),
+          _SectionCard(children: [
+            ListTile(
+              leading: const Icon(Icons.notifications_outlined),
+              title: Text('Daily Reminder',
+                  style: GoogleFonts.inter(fontWeight: FontWeight.w500)),
+              subtitle: Text('Reminder to process your audio files',
+                  style: GoogleFonts.inter(fontSize: 12)),
+              trailing: Switch(
+                value: appState.notificationsEnabled,
+                activeThumbColor: AppColors.forgeTeal,
+                onChanged: (v) async {
+                  await appState.setNotificationsEnabled(v);
+                  if (v) {
+                    await NotificationService.scheduleDaily();
+                  } else {
+                    await NotificationService.cancel();
+                  }
+                },
+              ),
+            ),
+          ]),
 
           _SectionHeader(title: 'Display'),
           _SectionCard(children: [
