@@ -77,7 +77,7 @@ class PaywallScreen extends StatelessWidget {
                       style: FilledButton.styleFrom(
                           backgroundColor: AppColors.forgeTeal),
                       child: Text(
-                        '${p.title} — ${p.localizedPrice}',
+                        '${p.title} — ${p.price}',
                         style: GoogleFonts.inter(fontWeight: FontWeight.w600),
                       ),
                     ),

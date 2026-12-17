@@ -43,3 +43,10 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Signing
+android/key.properties
+*.jks
+
+# E: drive builds (redirected)
+# build outputs are on E:\forgeline-builds\audioforge\

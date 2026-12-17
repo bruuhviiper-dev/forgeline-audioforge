@@ -38,7 +38,7 @@ class _AudioForgeAppState extends State<AudioForgeApp> {
         ChangeNotifierProvider(create: (_) => PurchaseService()..init()),
       ],
       child: Consumer<AppState>(
-        builder: (_, state, __) => MaterialApp.router(
+        builder: (_, state, _) => MaterialApp.router(
           title: 'AudioForge',
           theme: AppTheme.light(),
           darkTheme: AppTheme.dark(),
