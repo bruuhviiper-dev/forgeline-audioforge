@@ -33,6 +33,7 @@ class PurchaseService extends ChangeNotifier {
     final ids = {...subscriptionIds, productLifetime};
     final res = await InAppPurchase.instance.queryProductDetails(ids);
     _products = res.productDetails;
+    notifyListeners();
     if (kDebugMode && res.notFoundIDs.isNotEmpty) {
       print('[PurchaseService] not found: ${r'$'}{res.notFoundIDs}');
     }
