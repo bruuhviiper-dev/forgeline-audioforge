@@ -1,8 +1,8 @@
-name: audioforge
-description: "AudioForge — Audio Compressor, Converter & Trimmer"
+﻿name: audioforge
+description: "AudioForge â€” Audio Compressor, Converter & Trimmer"
 publish_to: 'none'
 
-version: 1.0.1+2
+version: 1.0.2+5
 
 environment:
   sdk: ^3.12.1
@@ -34,7 +34,7 @@ dependencies:
   # Device / permissions
   permission_handler: ^11.3.1
 
-  # File picking (vendored — compileSdk 36 fix)
+  # File picking (vendored â€” compileSdk 36 fix)
   file_picker:
     path: ./local_packages/file_picker
 

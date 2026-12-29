@@ -12,6 +12,9 @@ class PaywallScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final purchase = context.watch<PurchaseService>();
     final scheme = Theme.of(context).colorScheme;
+    final annualProduct = purchase.products.where((p) => p.id.contains('annual')).isEmpty
+        ? null
+        : purchase.products.firstWhere((p) => p.id.contains('annual'));
 
     return Scaffold(
       appBar: AppBar(
@@ -69,6 +72,25 @@ class PaywallScreen extends StatelessWidget {
                       fontSize: 13, color: scheme.secondary),
                 ),
               ] else ...[
+                if (annualProduct != null)
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    margin: const EdgeInsets.only(bottom: 12),
+                    decoration: BoxDecoration(
+                      color: AppColors.forgeTeal.withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: AppColors.forgeTeal.withValues(alpha: 0.4)),
+                    ),
+                    child: Text(
+                      '7-day free trial, then ${annualProduct.price}/year. Cancel anytime in Google Play before the trial ends.',
+                      style: GoogleFonts.inter(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.forgeTeal),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
                 for (final p in purchase.products)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 10),
